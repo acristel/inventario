@@ -19,7 +19,7 @@ jobs:
         env:
           MYSQL_ROOT_PASSWORD: root_pruebas
           MYSQL_DATABASE: inventariopruebas
-          MYSQL_USER: usiario_pruebas
+          MYSQL_USER: usuario_pruebas
           MYSQL_PASSWORD: clave_pruebas
         ports:
           - 3306:3306
@@ -32,8 +32,8 @@ jobs:
     env:
       DB_HOST: 127.0.0.1
       DB_NAME: inventariopruebas
-      DB_USER: root
-      DB_PASSWORD: 
+      DB_USER: usuario_pruebas
+      DB_PASSWORD: clave_pruebas
 
     steps:
       - name: Descargar código
@@ -59,7 +59,7 @@ jobs:
           mysql --protocol=TCP \
             --host="$DB_HOST" \
             --user="$DB_USER" \
-            "$DB_NAME" < tests/estructura_pruebas.sql
+            "$DB_NAME" < tests/tests/estructura_pruebas.sql
 
       - name: Ejecutar pruebas unitarias
         run: php tests/test_validaciones.php
