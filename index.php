@@ -28,7 +28,9 @@ $estado = $_GET['estado'] ?? '';
         content="width=device-width, initial-scale=1.0"
     >
 
-    <title>INVENTARIO</title>
+    <title>SISTEMA DE INVENTARIO</title>
+
+    <link rel="icon" type="image/png" href="css/favicon.png">
 
     <link rel="stylesheet" href="css/estilos.css">
 </head>
