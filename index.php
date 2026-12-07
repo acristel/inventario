@@ -7,6 +7,7 @@ $consulta = $conexion->query(
         id,
         nombre,
         cantidad,
+        ubicacion,
         fecharegistro
     FROM productos
     ORDER BY id asc'
@@ -65,11 +66,23 @@ $estado = $_GET['estado'] ?? '';
                 </div>
             <?php endif; ?>
 
+            <?php if ($estado === 'nombre_corto'): ?>
+                <div class="mensaje error">
+                    El nombre debe tener al menos 4 caracteres.
+                </div>
+            <?php endif; ?>
+
             <?php if ($estado === 'cantidad_invalida'): ?>
                 <div class="mensaje error">
                     La cantidad debe ser un número.
                 </div>
             <?php endif; ?>
+
+            <?php if ($estado === 'ubicacion_invalida'): ?>
+    <div class="mensaje error">
+        La ubicación debe tener entre 3 y 15 caracteres.
+    </div>
+<?php endif; ?>
 
             <form action="guardar.php" method="POST">
                 <div class="campo">
@@ -81,6 +94,7 @@ $estado = $_GET['estado'] ?? '';
                         type="text"
                         id="nombre"
                         name="nombre"
+                         minlength="4"  
                         maxlength="100"
                         placeholder="Ejemplo: Café"
                         required
@@ -96,10 +110,27 @@ $estado = $_GET['estado'] ?? '';
                         type="number"
                         id="cantidad"
                         name="cantidad"
+                        min="1"
+                        step="1"
                         placeholder="Ejemplo: 10"
                         required
                     >
                 </div>
+
+
+
+                <div> 
+    <label for="ubicacion">Ubicación</label>
+    <input
+        type="text"
+        id="ubicacion"
+        name="ubicacion"
+        minlength="3"
+        maxlength="15"
+        placeholder="Ejemplo: pasillo 1"
+        required
+    >
+</div>
 
                 <button type="submit">
                     Registrar producto
@@ -125,6 +156,7 @@ $estado = $_GET['estado'] ?? '';
                             <th>ID</th>
                             <th>Producto</th>
                             <th>Cantidad</th>
+                            <th>Ubicación</th>
                             <th>Estado</th>
                             <th>Fecha</th>
                         </tr>
@@ -133,7 +165,7 @@ $estado = $_GET['estado'] ?? '';
                     <tbody>
                         <?php if (count($productos) === 0): ?>
                             <tr>
-                                <td colspan="5" class="sin-registros">
+                                <td colspan="6" class="sin-registros">
                                     No hay productos registrados.
                                 </td>
                             </tr>
@@ -156,6 +188,14 @@ $estado = $_GET['estado'] ?? '';
                                 <td>
                                     <?php echo $producto['cantidad']; ?>
                                 </td>
+
+                            <td>
+    <?php echo htmlspecialchars(
+        $producto['ubicacion'] ?? 'Sin ubicación',
+        ENT_QUOTES,
+        'UTF-8'
+    ); ?>
+</td>
 
                                 <td>
                                     <?php if ($producto['cantidad'] > 0): ?>
